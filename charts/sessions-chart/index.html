@@ -1,0 +1,22 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sessions · Conversion</title>
+<style>
+@font-face{font-family:Inter;src:url(inter.woff2);font-weight:100 900;font-display:swap}
+body{margin:0;min-height:100svh;display:grid;place-items:center;background:white;font-family:Inter,Arial,sans-serif}
+main{width:min(576px,calc(100vw - 12px));padding:12px 0}
+</style>
+<main><sessions-chart></sessions-chart></main>
+<script src="sessions-chart.js?v=2"></script>
+<script>
+const months='Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ')
+const year=[4200,4800,5500,5100,6400,7100,6800,7600,8500,8100,9200,9900]
+const prev=[3900,4200,4900,5000,5850,6500,6150,7000,7700,7500,8400,9300]
+const rates=[2.4,2.6,3.1,2.9,3.4,3.8,3.6,4.1,4.4,4.2,4.8,5.2]
+function rows(values,percent){return months.map((label,i)=>({label,value:values[i],rate:percent[i]}))}
+const current=rows(year,rates)
+document.querySelector('sessions-chart').periods=[
+ {label:'This year',growth:9.4,rows:current},
+ {label:'Last 6 months',rows:current.slice(-6)},
+ {label:'Last year',rows:rows(prev,[2.1,2.4,2.7,2.6,3,3.2,3.3,3.7,3.9,3.8,4,4.5])}
+]
+</script></html>
