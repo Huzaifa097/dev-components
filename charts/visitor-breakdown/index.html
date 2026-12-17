@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
+  <title>Visitor Breakdown</title>
+  <style>
+    @font-face {
+      font-family: Inter;
+      src: url(inter.woff2) format("woff2");
+      font-weight: 100 900;
+      font-display: swap;
+    }
+    body { margin: 0; min-height: 100svh; display: grid; place-items: center; background: white; }
+    main { width: min(448px, 100% - 16px); padding-block: 5px; }
+  </style>
+</head>
+<body>
+  <main><visitor-breakdown></visitor-breakdown></main>
+  <script src="visitor-breakdown.js"></script>
+  <script src="sample-data.js"></script>
+</body>
+</html>
