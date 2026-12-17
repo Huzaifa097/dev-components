@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  />
+  <link rel="icon" href="data:," />
+  <title>Earned so far</title>
+  <style>
+    @font-face {
+      font-family: Inter;
+      src: url(inter.woff2);
+      font-weight: 100 900;
+      font-display: swap;
+    }
+    body {
+      margin: 0;
+      min-height: 100svh;
+      display: grid;
+      place-items: center;
+      background: white;
+      font-family: Inter, Arial, sans-serif;
+    }
+    main {
+      width: min(672px, calc(100vw - 12px));
+      padding: 6px 0;
+    }
+  </style>
+  <main><earnings-chart></earnings-chart></main>
+  <script src="earnings-chart.js?v=1.0.1"></script>
+  <script src="sample-data.js"></script>
+</html>
