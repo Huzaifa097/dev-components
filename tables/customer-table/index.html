@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="icon" href="data:," />
+  <title>Customer table</title>
+  <style>
+    @font-face {
+      font-family: Inter;
+      src: url(inter.woff2);
+      font-weight: 100 900;
+      font-display: swap;
+    }
+    body {
+      margin: 0;
+      display: grid;
+      justify-items: center;
+      padding: 7px 8px;
+      box-sizing: border-box;
+      min-height: 100svh;
+      grid-template-columns: minmax(0, 1fr);
+    }
+    customer-table {
+      width: min(1300px, 100%);
+      margin-block: min(10vh, max(0px, calc((100svh - 888px) / 2))) 0;
+    }
+  </style>
+  <customer-table></customer-table>
+  <script src="customer-table.js"></script>
+  <script src="sample-data.js"></script>
+</html>

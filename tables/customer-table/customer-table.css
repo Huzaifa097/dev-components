@@ -1,0 +1,515 @@
+:host {
+  display: block;
+  container-type: inline-size;
+  font: 500 14px/20px var(--font, Inter, Arial, sans-serif);
+  color: #101010;
+  --line: #ebebeb;
+  --soft: #f7f7f7;
+  --gray: var(--muted, #a3a3a3);
+  --shadow: 0 1px 3px #0000000b, 0 1px 2px #00000004;
+}
+* {
+  box-sizing: border-box;
+}
+[hidden] {
+  display: none !important;
+}
+section {
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: white;
+}
+header,
+footer,
+button,
+.flex,
+.search,
+nav,
+.actions,
+.person,
+.choice,
+.tools {
+  display: flex;
+  align-items: center;
+}
+header,
+footer {
+  padding: 12px;
+  justify-content: space-between;
+  gap: 10px;
+}
+header {
+  min-height: 64px;
+}
+.tools,
+.actions {
+  gap: 10px;
+}
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+  min-width: 0;
+}
+button,
+select,
+form input {
+  border: 1px solid var(--line);
+  background: white;
+  border-radius: 10px;
+  box-shadow: var(--shadow);
+  height: 38px;
+  padding: 0 10px;
+  gap: 6px;
+  justify-content: center;
+  cursor: pointer;
+  white-space: nowrap;
+  transition:
+    background 0.14s,
+    border-color 0.14s;
+}
+button:hover:not(:disabled),
+.menu button.selected {
+  background: var(--soft);
+}
+button:active:not(:disabled),
+.actions button[aria-expanded="true"] {
+  background: var(--line);
+  border-color: #a3a3a3;
+}
+button:disabled {
+  color: var(--gray);
+  background: var(--soft);
+  cursor: default;
+  box-shadow: none;
+}
+:focus-visible,
+.search:focus-within {
+  outline: 2px solid #2563eb;
+  outline-offset: 1px;
+}
+svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.65;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.chevron {
+  color: #737373;
+  transition: transform 0.18s;
+}
+[aria-expanded="true"] .chevron,
+.asc .sort {
+  transform: rotate(180deg);
+}
+.search {
+  background: var(--soft);
+  color: var(--gray);
+  gap: 6px;
+  border-radius: 22px;
+  padding: 0 8px;
+  width: 153px;
+  height: 36px;
+}
+.search svg {
+  width: 20px;
+  height: 20px;
+}
+.search input {
+  padding: 0;
+  border: none;
+  background: none;
+  outline: none;
+  color: #111;
+  width: 100%;
+}
+input::placeholder {
+  color: var(--gray);
+}
+strong,
+th {
+  font-weight: 600;
+  color: var(--gray);
+}
+.scroll {
+  overflow: auto;
+}
+table {
+  width: 100%;
+  min-width: 1020px;
+  table-layout: fixed;
+  border-spacing: 0;
+  white-space: nowrap;
+  text-align: left;
+}
+th,
+td {
+  padding: 0;
+}
+th {
+  height: 46px;
+  background: var(--soft);
+  border-block: 1px solid var(--line);
+}
+th:first-child,
+td:first-child {
+  padding-left: 12px;
+}
+th:last-child {
+  width: 128px;
+}
+td {
+  height: 59px;
+  border-bottom: 1px solid var(--line);
+}
+td:first-child {
+  border-bottom: none;
+  box-shadow:
+    inset 12px 0 white,
+    inset 0 -1px var(--line);
+}
+tr:hover td {
+  background: #fcfcfc;
+}
+th button,
+nav button:not([aria-current]),
+.menu button,
+.link {
+  background: none;
+  border: none;
+  box-shadow: none;
+  padding: 0;
+  height: 32px;
+}
+th button:hover:not(:disabled),
+th[aria-sort] button {
+  color: #555;
+}
+.sort {
+  width: 16px;
+  fill: currentColor;
+  stroke: none;
+}
+.flex,
+.person,
+.choice {
+  gap: 8px;
+}
+.person {
+  padding-right: 8px;
+}
+.person span:last-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+[type="checkbox"] {
+  margin: 0;
+  appearance: none;
+  border: 1px solid #d4d4d4;
+  box-shadow: var(--shadow);
+  border-radius: 4px;
+  flex: none;
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  background: white;
+}
+[type="checkbox"]:is(:checked, :indeterminate) {
+  background: linear-gradient(#458cff, #155dfc);
+  border-color: #3780ff;
+  box-shadow: inset 0 1px #ffffff55;
+}
+[type="checkbox"]:checked:before {
+  content: "";
+  border: solid white;
+  border-width: 0 2px 2px 0;
+  width: 4px;
+  height: 8px;
+  transform: translateY(-1px) rotate(45deg);
+}
+[type="checkbox"]:indeterminate:before {
+  content: "";
+  background: white;
+  width: 10px;
+  height: 2px;
+}
+.avatar {
+  flex: none;
+  border-radius: 50%;
+  width: 24px;
+  height: 24px;
+  object-fit: cover;
+  font:
+    600 12px/24px Inter,
+    Arial,
+    sans-serif;
+  text-align: center;
+  background: #d4d4d4;
+  color: #737373;
+}
+.blue {
+  background: #8ec5ff;
+  color: #244695;
+}
+.purchase:not(.menu) {
+  width: 142px;
+  justify-content: space-between;
+}
+.purchase .choice {
+  gap: 4px;
+}
+i {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #00c950;
+  border: 3px solid #dcfce7;
+}
+i.waiting {
+  background: #f0b100;
+  border-color: #fff085;
+}
+i.processing {
+  background: #615fff;
+  border-color: #e0e7ff;
+}
+.status,
+.price {
+  display: inline-block;
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: #ffccd3;
+  color: #ae1235;
+}
+.shipped {
+  background: #d8fa90;
+  color: #426811;
+}
+.confirmed {
+  background: #a2f4fd;
+  color: #006079;
+}
+.pending {
+  background: #fef08a;
+  color: #9f5000;
+}
+.price {
+  padding: 4px 6px;
+  background: var(--soft);
+  color: inherit;
+}
+.actions button,
+footer button {
+  height: 32px;
+  border-radius: 8px;
+}
+.actions button,
+nav button {
+  width: 32px;
+  padding: 0;
+}
+.actions svg {
+  width: 18px;
+  height: 18px;
+}
+footer button {
+  padding: 0 9px;
+  gap: 4px;
+}
+nav {
+  gap: 2px;
+  color: #737373;
+}
+nav span {
+  width: 32px;
+  text-align: center;
+}
+nav button[aria-current] {
+  color: #111;
+}
+.menu,
+dialog {
+  padding: 4px;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow:
+    0 2px 4px #0001,
+    0 1px 2px #00000012;
+  animation: show 0.15s ease-out;
+}
+.menu {
+  position: fixed;
+  z-index: 1000;
+  display: grid;
+  gap: 4px;
+  max-height: 80vh;
+  overflow: auto;
+}
+.menu button {
+  padding: 0 8px;
+  justify-content: flex-start;
+  gap: 8px;
+}
+.menu.actionsMenu {
+  padding: 8px;
+  width: 220px;
+  border-radius: 16px;
+}
+.menu svg {
+  width: 18px;
+  height: 18px;
+  color: #737373;
+}
+@keyframes show {
+  from {
+    opacity: 0;
+    transform: translateY(-3px);
+  }
+}
+.empty {
+  text-align: center;
+  color: #666;
+  height: 170px;
+}
+dialog {
+  width: min(400px, 95vw);
+  padding: 20px;
+  color: inherit;
+}
+dialog::backdrop {
+  background: #0003;
+}
+h2 {
+  font-size: 18px;
+  margin: 0 0 16px;
+}
+form,
+form label {
+  display: grid;
+  gap: 10px;
+}
+form label {
+  gap: 4px;
+}
+form input {
+  cursor: text;
+}
+.end {
+  justify-content: flex-end;
+  margin-top: 10px;
+}
+.primary {
+  background: #155dfc;
+  color: white;
+}
+.primary:hover:not(:disabled) {
+  background: #1447e6;
+}
+.danger {
+  color: #ae1235;
+}
+.link {
+  color: #155dfc;
+  height: auto;
+}
+dl {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+dt {
+  color: #737373;
+}
+dd {
+  margin: 0;
+}
+@container (max-width:800px) {
+  header {
+    align-items: stretch;
+    flex-direction: column;
+  }
+  .tools {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .search {
+    flex: 1;
+    min-width: 140px;
+  }
+  .edges {
+    font-size: 0;
+    gap: 0;
+  }
+  nav button,
+  nav span {
+    width: 26px;
+  }
+  nav {
+    gap: 0;
+  }
+  footer {
+    gap: 2px;
+    padding: 8px;
+  }
+}
+@container (max-width:530px) {
+  .tools {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .tools button {
+    font-size: 12px;
+    gap: 2px;
+    padding: 0 3px;
+  }
+  .tools button span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .search {
+    width: 100%;
+    grid-column: 1/-1;
+  }
+  .edges {
+    padding: 0 5px;
+  }
+  nav button,
+  nav span {
+    width: 24px;
+    font-size: 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+@container (max-width:1019px) {
+  table {
+    min-width: 1160px;
+  }
+}
+@container (max-width:365px) {
+  .tools {
+    grid-template-columns: 0.95fr 1.15fr 1fr;
+  }
+  .tools button {
+    font-size: 11.5px;
+    gap: 1px;
+  }
+  .tools svg.chevron {
+    width: 12px;
+  }
+}
+button[aria-expanded="true"].purchase:hover:not(:disabled) {
+  background: white;
+}
